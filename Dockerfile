@@ -2,16 +2,16 @@
 # Base images are pinned to an exact tag and digest. Bump them on purpose
 # (Dependabot opens PRs for the docker ecosystem as well).
 
-# nixos/nix 2.35.3
-FROM nixos/nix:2.35.3@sha256:ff480dbb23511aa1c10710aa068ceea5b93fed9bfce5f5379f3a6b07282cbc7b AS build
+# nixos/nix 2.36.1
+FROM nixos/nix:2.36.1@sha256:c6d705b3a31501522d4492c4c136d785618a593ea0f30a6be1cbf3e5d8e0fc90 AS build
 
 COPY . /app
 WORKDIR /app
 
 RUN nix build .#site --extra-experimental-features 'nix-command flakes' -o /app/site
 
-# nginx 1.30.6 (stable line) on Alpine 3.24
-FROM nginx:1.30.6-alpine3.24@sha256:c59d1f8b1e0e42da75be973424cd72e23f7f8adfb54e982f4d1cd0216a5a5576
+# nginx 1.30.9 (stable line) on Alpine 3.24
+FROM nginx:1.30.9-alpine3.24@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
 
 # Replaces the image's main config; the stock conf.d/default.conf is removed so
 # only our server block exists. Writes only to /tmp, so it can run as non-root.
